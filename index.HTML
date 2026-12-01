@@ -18,7 +18,7 @@
 :root{
   --primary:#c9a96e; --accent:#8bd5d0; --gold:#e7c98d;
   --bg-primary:#090d12; --bg-secondary:#0d131a;
-  --bg-card:rgba(18,26,34,.88); --bg-sidebar:rgba(10,15,21,.97);
+  --bg-card:rgba(18,26,34,.88);
   --text-primary:#f2f4f5; --text-secondary:#9baab4;
   --border-color:rgba(201,169,110,.17);
   --shadow-color:rgba(0,0,0,.36);
@@ -27,7 +27,7 @@
 [data-theme="light"]{
   --primary:#98733c; --accent:#367d79; --gold:#98733c;
   --bg-primary:#edf1f2; --bg-secondary:#e3e9eb;
-  --bg-card:rgba(255,255,255,.94); --bg-sidebar:rgba(248,250,250,.98);
+  --bg-card:rgba(255,255,255,.94);
   --text-primary:#17232a; --text-secondary:#64747c;
   --border-color:rgba(152,115,60,.22); --shadow-color:rgba(23,35,42,.08);
 }
@@ -49,7 +49,6 @@ body::before{
   mask-image:linear-gradient(to bottom,black,transparent 82%);
 }
 
-/* ===== TOP BAR ===== */
 .topbar{
   position:sticky; top:0; z-index:500;
   display:flex; align-items:center; gap:14px; flex-wrap:wrap;
@@ -69,7 +68,6 @@ body::before{
 .topbar .brand i{ color:var(--primary); font-size:1.3rem; }
 .topbar .brand span{ display:none; }
 @media(min-width:640px){ .topbar .brand span{ display:inline; } }
-
 .topbar .actions{ margin-left:auto; display:flex; gap:10px; flex-wrap:wrap; }
 
 .btn{
@@ -80,18 +78,14 @@ body::before{
   cursor:pointer; text-decoration:none; transition:var(--transition);
 }
 .btn:hover{ background:rgba(201,169,110,.14); color:var(--gold); border-color:var(--primary); }
-.btn-primary{
-  background:linear-gradient(110deg,#e8d2a4,#b08c53); color:#111820; border:none;
-}
+.btn-primary{ background:linear-gradient(110deg,#e8d2a4,#b08c53); color:#111820; border:none; }
 .btn-primary:hover{ background:linear-gradient(110deg,#f2dfb6,#c69d63); color:#111820; box-shadow:0 8px 22px rgba(201,169,110,.25); }
 .btn-danger{ color:var(--danger); }
 .btn-danger:hover{ background:rgba(255,85,102,.12); border-color:var(--danger); color:var(--danger); }
 .btn-icon{ padding:10px; width:42px; height:42px; justify-content:center; }
 
-/* ===== WRAP ===== */
 .wrap{ padding:clamp(18px,3vw,36px); max-width:1400px; margin:0 auto; }
 
-/* ===== HERO ===== */
 .hero{
   position:relative; overflow:hidden; padding:26px clamp(18px,3vw,36px);
   border-radius:20px; margin-bottom:22px;
@@ -115,7 +109,15 @@ body::before{
 }
 .hero p{ color:var(--text-secondary); font-size:.9rem; max-width:640px; }
 
-/* ===== AGREGAR VIDEO ===== */
+.connection-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 12px; border-radius:99px; font-size:.72rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:1px; margin-top:10px;
+  background:rgba(139,213,208,.15); color:var(--accent);
+  border:1px solid rgba(139,213,208,.35);
+}
+.connection-badge.local{ background:rgba(255,170,60,.15); color:#ffaa3c; border-color:rgba(255,170,60,.4); }
+
 .add-box{
   display:grid; grid-template-columns:1fr; gap:10px;
   padding:18px; border-radius:16px; margin-bottom:24px;
@@ -123,7 +125,6 @@ body::before{
   box-shadow:0 12px 30px rgba(0,0,0,.14);
 }
 @media(min-width:768px){ .add-box{ grid-template-columns: 2fr 1fr 2fr auto; align-items:end; } }
-
 .add-box label{
   display:block; font-size:.75rem; text-transform:uppercase; letter-spacing:1.5px;
   color:var(--text-secondary); margin-bottom:6px; font-weight:600;
@@ -136,7 +137,15 @@ body::before{
 }
 .add-box input:focus{ border-color:var(--primary); box-shadow:0 0 0 3px rgba(201,169,110,.09); }
 
-/* ===== FILTROS ===== */
+.preview-mini{
+  display:none; align-items:center; gap:12px; margin-top:10px;
+  padding:10px; border-radius:12px; background:rgba(0,0,0,.2);
+  border:1px solid var(--border-color);
+}
+.preview-mini.show{ display:flex; }
+.preview-mini img{ width:120px; aspect-ratio:16/9; object-fit:cover; border-radius:8px; }
+.preview-mini div{ font-size:.85rem; color:var(--text-secondary); }
+
 .filters{
   display:flex; align-items:center; gap:10px; flex-wrap:wrap;
   margin-bottom:20px;
@@ -150,7 +159,6 @@ body::before{
 .chip:hover{ color:var(--text-primary); border-color:var(--primary); }
 .chip.active{ background:rgba(201,169,110,.15); color:var(--gold); border-color:var(--primary); }
 
-/* ===== GRID ===== */
 .grid{
   display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
   gap:18px;
@@ -213,7 +221,6 @@ body::before{
 }
 .card-actions .btn{ padding:8px 12px; font-size:.75rem; flex:1; justify-content:center; }
 
-/* ===== MODAL ===== */
 .modal-overlay{
   position:fixed; inset:0; z-index:2000;
   background:rgba(2,7,11,.85); backdrop-filter:blur(9px);
@@ -249,8 +256,7 @@ body::before{
   color:var(--text-secondary); margin-bottom:6px; font-weight:600;
 }
 .modal-body .field input,
-.modal-body .field textarea,
-.modal-body .field select{
+.modal-body .field textarea{
   width:100%; padding:11px 14px; border-radius:11px;
   background:var(--bg-secondary); border:1px solid var(--border-color);
   color:var(--text-primary); font-size:.9rem; font-family:"Exo 2",sans-serif; outline:none;
@@ -258,8 +264,7 @@ body::before{
 }
 .modal-body .field textarea{ min-height:70px; }
 .modal-body .field input:focus,
-.modal-body .field textarea:focus,
-.modal-body .field select:focus{ border-color:var(--primary); box-shadow:0 0 0 3px rgba(201,169,110,.09); }
+.modal-body .field textarea:focus{ border-color:var(--primary); box-shadow:0 0 0 3px rgba(201,169,110,.09); }
 .modal-body .row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 @media(max-width:540px){ .modal-body .row{ grid-template-columns:1fr; } }
 .modal-body iframe{
@@ -271,14 +276,12 @@ body::before{
   border-top:1px solid var(--border-color);
 }
 
-/* ===== EMPTY ===== */
 .empty{
   text-align:center; padding:60px 20px; color:var(--text-secondary);
   border:1px dashed var(--border-color); border-radius:18px;
 }
 .empty i{ font-size:3rem; color:var(--primary); opacity:.5; margin-bottom:14px; display:block; }
 
-/* ===== TOAST ===== */
 .toast{
   position:fixed; bottom:24px; left:50%; transform:translate(-50%,120%);
   background:var(--bg-card); color:var(--text-primary);
@@ -292,46 +295,48 @@ body::before{
 .toast i{ color:var(--primary); }
 .toast.error i{ color:var(--danger); }
 
-/* ===== LOADER ===== */
 .loading{ text-align:center; padding:40px; color:var(--text-secondary); }
 .loading i{ font-size:2rem; color:var(--primary); animation:spin 1s linear infinite; }
 @keyframes spin{ to{ transform:rotate(360deg); } }
 
-/* ===== RESPONSIVE ===== */
 @media(max-width:767px){
   .grid{ grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
   .hero{ padding:20px 16px; }
 }
-@media(max-width:420px){
-  .grid{ grid-template-columns:1fr; }
-}
+@media(max-width:420px){ .grid{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
 <header class="topbar">
   <div class="brand"><i class="fas fa-play-circle"></i> <span>BEAVER</span> YouTube Vault</div>
   <div class="actions">
     <button class="btn btn-icon" id="themeToggle" title="Cambiar tema"><i class="fas fa-moon"></i></button>
     <button class="btn" onclick="downloadHTML()"><i class="fas fa-file-arrow-down"></i> Descargar HTML</button>
-    <a href="index.html" class="btn btn-danger" onclick="return confirmarSalir(event)"><i class="fas fa-sign-out-alt"></i> Salir</a>
   </div>
 </header>
 
 <div class="wrap">
 
-  <!-- HERO -->
   <div class="hero">
     <h1>Biblioteca de Videos YouTube</h1>
     <p>Guarda tus links de YouTube, organiza por categorías, agrega descripciones y mensajes, y descarga un HTML autónomo con todo.</p>
+    <div class="connection-badge" id="connectionBadge">
+      <i class="fas fa-circle-notch fa-spin"></i> Conectando...
+    </div>
   </div>
 
-  <!-- AGREGAR -->
   <div class="add-box">
     <div>
       <label for="ytUrl"><i class="fab fa-youtube" style="color:#ff0000"></i> Link de YouTube</label>
       <input type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=... o youtu.be/..." />
+      <div class="preview-mini" id="previewMini">
+        <img id="previewImg" src="" alt="">
+        <div>
+          <strong id="previewId"></strong><br>
+          <span style="font-size:.75rem">Miniatura detectada ✅</span>
+        </div>
+      </div>
     </div>
     <div>
       <label for="ytCategory">Categoría</label>
@@ -345,26 +350,18 @@ body::before{
     <button class="btn btn-primary" id="btnAdd"><i class="fas fa-plus"></i> Agregar</button>
   </div>
 
-  <!-- FILTROS -->
   <div class="filters" id="filters">
     <div class="chip active" data-cat="all"><i class="fas fa-th"></i> Todos</div>
-    <!-- Dinámico -->
   </div>
 
-  <!-- GRID -->
   <div class="grid" id="videoGrid"></div>
   <div id="emptyState" style="display:none" class="empty">
     <i class="fas fa-video-slash"></i>
     <p>No hay videos todavía. Pega un link de YouTube arriba para empezar.</p>
   </div>
-  <div id="loadingState" class="loading">
-    <i class="fas fa-circle-notch"></i>
-    <p style="margin-top:10px">Cargando biblioteca...</p>
-  </div>
 
 </div>
 
-<!-- MODAL EDITAR -->
 <div class="modal-overlay" id="editModal">
   <div class="modal-content">
     <div class="modal-header">
@@ -406,7 +403,6 @@ body::before{
   </div>
 </div>
 
-<!-- MODAL VER VIDEO -->
 <div class="modal-overlay" id="viewModal">
   <div class="modal-content">
     <div class="modal-header">
@@ -421,7 +417,6 @@ body::before{
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
 
 <script>
@@ -429,12 +424,15 @@ body::before{
    ESTADO
    ============================================================ */
 let currentUser = null;
-let auth = null;
+let firebaseReady = false;
 let database = null;
-let videos = [];          // array de videos del usuario
-let editingId = null;     // id que se está editando
+let auth = null;
+let videos = [];
+let editingId = null;
 let activeCategory = 'all';
 let unsubscribeVideos = null;
+
+const LS_KEY = 'youtubeVault_videos';
 
 /* ============================================================
    HELPERS
@@ -462,6 +460,7 @@ function escapeHtml(str){
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[s]));
 }
+function uid(){ return 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7); }
 
 function showToast(msg, error=false){
   const t = document.getElementById('toast');
@@ -473,6 +472,13 @@ function showToast(msg, error=false){
   t.classList.add('show');
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function setConnectionBadge(mode, text){
+  const b = document.getElementById('connectionBadge');
+  b.className = 'connection-badge' + (mode === 'local' ? ' local' : '');
+  const icon = mode === 'local' ? 'fas fa-hdd' : 'fas fa-cloud';
+  b.innerHTML = `<i class="${icon}"></i> ${text}`;
 }
 
 /* ============================================================
@@ -489,6 +495,71 @@ document.getElementById('themeToggle').addEventListener('click', () => {
   setTheme(getTheme() === 'dark' ? 'light' : 'dark');
 });
 setTheme(getTheme());
+
+/* ============================================================
+   PERSISTENCIA (Firebase o LocalStorage)
+   ============================================================ */
+function loadFromLocal(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    videos = raw ? JSON.parse(raw) : [];
+  }catch(e){ videos = []; }
+}
+function saveToLocal(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(videos)); }catch(e){}
+}
+
+function pushToFirebase(){
+  if(!firebaseReady || !currentUser) return;
+  const data = {};
+  videos.forEach(v => { data[v.id] = v; });
+  database.ref(`users/${currentUser.uid}/youtubeVideos`).set(data)
+    .catch(err => console.warn('No se pudo guardar en Firebase:', err));
+}
+
+async function addVideo(){
+  const urlInput = document.getElementById('ytUrl');
+  const url = urlInput.value.trim();
+  const category = document.getElementById('ytCategory').value.trim();
+  const customTitle = document.getElementById('ytTitle').value.trim();
+
+  if(!url){ showToast('Pega un link de YouTube', true); return; }
+  const id = getYouTubeId(url);
+  if(!id){ showToast('Link de YouTube no válido', true); return; }
+
+  const video = {
+    id: uid(),
+    url: `https://www.youtube.com/watch?v=${id}`,
+    title: customTitle || ('Video YouTube · ' + id),
+    category: category || 'General',
+    description: '',
+    message: '',
+    createdAt: Date.now()
+  };
+
+  videos.push(video);
+  saveToLocal();
+  pushToFirebase();
+
+  urlInput.value = '';
+  document.getElementById('ytCategory').value = '';
+  document.getElementById('ytTitle').value = '';
+  hidePreview();
+
+  renderCategories();
+  renderVideos();
+  showToast('Video agregado ✅');
+}
+
+async function deleteVideo(id){
+  if(!confirm('¿Eliminar este video?')) return;
+  videos = videos.filter(v => v.id !== id);
+  saveToLocal();
+  pushToFirebase();
+  renderCategories();
+  renderVideos();
+  showToast('Video eliminado');
+}
 
 /* ============================================================
    RENDER
@@ -522,14 +593,11 @@ function renderCategories(){
 function renderVideos(){
   const grid = document.getElementById('videoGrid');
   const empty = document.getElementById('emptyState');
-  const loading = document.getElementById('loadingState');
-  loading.style.display = 'none';
 
   let list = videos;
   if(activeCategory !== 'all'){
     list = videos.filter(v => v.category === activeCategory);
   }
-  // Ordenar por fecha (más nuevos primero)
   list = [...list].sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
 
   grid.innerHTML = '';
@@ -566,7 +634,6 @@ function renderVideos(){
     grid.appendChild(card);
   });
 
-  // Delegación de eventos
   grid.querySelectorAll('[data-action]').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.id;
@@ -579,66 +646,6 @@ function renderVideos(){
   grid.querySelectorAll('.thumb').forEach(t => {
     t.addEventListener('click', () => openViewModal(t.dataset.id));
   });
-}
-
-/* ============================================================
-   FIREBASE
-   ============================================================ */
-function videosRef(){
-  return database.ref(`users/${currentUser.uid}/youtubeVideos`);
-}
-
-function listenVideos(){
-  if(unsubscribeVideos) unsubscribeVideos();
-  unsubscribeVideos = videosRef().on('value', snap => {
-    const data = snap.val() || {};
-    videos = Object.entries(data).map(([id, v]) => ({ id, ...v }));
-    renderCategories();
-    renderVideos();
-  }, err => {
-    console.error('Error leyendo videos:', err);
-    showToast('Error al cargar videos: ' + err.message, true);
-    document.getElementById('loadingState').style.display = 'none';
-    document.getElementById('emptyState').style.display = 'block';
-  });
-}
-
-async function addVideo(){
-  const url = document.getElementById('ytUrl').value.trim();
-  const category = document.getElementById('ytCategory').value.trim();
-  const customTitle = document.getElementById('ytTitle').value.trim();
-
-  if(!url){ showToast('Pega un link de YouTube', true); return; }
-  const id = getYouTubeId(url);
-  if(!id){ showToast('Link de YouTube no válido', true); return; }
-
-  const title = customTitle || 'Video de YouTube';
-  const payload = {
-    url: `https://www.youtube.com/watch?v=${id}`,
-    title,
-    category: category || 'General',
-    description: '',
-    message: '',
-    createdAt: Date.now()
-  };
-
-  try{
-    await videosRef().push(payload);
-    document.getElementById('ytUrl').value = '';
-    document.getElementById('ytCategory').value = '';
-    document.getElementById('ytTitle').value = '';
-    showToast('Video agregado correctamente');
-  }catch(err){
-    showToast('Error: ' + err.message, true);
-  }
-}
-
-async function deleteVideo(id){
-  if(!confirm('¿Eliminar este video de la biblioteca?')) return;
-  try{
-    await videosRef().child(id).remove();
-    showToast('Video eliminado');
-  }catch(err){ showToast('Error: ' + err.message, true); }
 }
 
 /* ============================================================
@@ -682,29 +689,52 @@ function closeEditModal(){
   editingId = null;
 }
 
-async function saveEdit(){
+function saveEdit(){
   if(!editingId) return;
   const url = document.getElementById('editUrl').value.trim();
   const yid = getYouTubeId(url);
   if(!yid){ showToast('Link de YouTube no válido', true); return; }
 
-  const payload = {
-    url: `https://www.youtube.com/watch?v=${yid}`,
-    title: document.getElementById('editTitle').value.trim() || 'Video de YouTube',
-    category: document.getElementById('editCategory').value.trim() || 'General',
-    description: document.getElementById('editDesc').value.trim(),
-    message: document.getElementById('editMsg').value.trim()
-  };
+  const v = videos.find(x => x.id === editingId);
+  if(!v) return;
 
-  try{
-    await videosRef().child(editingId).update(payload);
-    closeEditModal();
-    showToast('Cambios guardados');
-  }catch(err){ showToast('Error: ' + err.message, true); }
+  v.url = `https://www.youtube.com/watch?v=${yid}`;
+  v.title = document.getElementById('editTitle').value.trim() || 'Video de YouTube';
+  v.category = document.getElementById('editCategory').value.trim() || 'General';
+  v.description = document.getElementById('editDesc').value.trim();
+  v.message = document.getElementById('editMsg').value.trim();
+
+  saveToLocal();
+  pushToFirebase();
+  closeEditModal();
+  renderCategories();
+  renderVideos();
+  showToast('Cambios guardados ✅');
 }
 
 /* ============================================================
-   DESCARGAR HTML AUTÓNOMO
+   PREVIEW MINIATURA
+   ============================================================ */
+function showPreview(){
+  const url = document.getElementById('ytUrl').value.trim();
+  const id = getYouTubeId(url);
+  const mini = document.getElementById('previewMini');
+  if(id){
+    document.getElementById('previewImg').src = getThumb(id);
+    document.getElementById('previewId').textContent = id;
+    mini.classList.add('show');
+  } else {
+    hidePreview();
+  }
+}
+function hidePreview(){
+  const mini = document.getElementById('previewMini');
+  mini.classList.remove('show');
+  document.getElementById('previewImg').src = '';
+}
+
+/* ============================================================
+   DESCARGAR HTML
    ============================================================ */
 function downloadHTML(){
   if(videos.length === 0){
@@ -712,7 +742,6 @@ function downloadHTML(){
     return;
   }
 
-  // Agrupar por categoría
   const groups = {};
   videos.forEach(v => {
     const yid = getYouTubeId(v.url);
@@ -723,7 +752,7 @@ function downloadHTML(){
   });
 
   const categoriesSorted = Object.keys(groups).sort();
-  const userLabel = currentUser?.email || 'Biblioteca';
+  const userLabel = currentUser?.email || 'Biblioteca local';
 
   let bodyHTML = '';
   categoriesSorted.forEach(cat => {
@@ -845,36 +874,9 @@ footer{
 /* ============================================================
    INIT
    ============================================================ */
-window.addEventListener('load', function(){
-  const firebaseConfig = {
-    apiKey: "AIzaSyB1Cs2os3tTfrMbYSAmDeJAGnP4tTtsFdw",
-    authDomain: "beaver-trading.firebaseapp.com",
-    databaseURL: "https://beaver-trading-default-rtdb.firebaseio.com",
-    projectId: "beaver-trading",
-    storageBucket: "beaver-trading.firebasestorage.app",
-    messagingSenderId: "926610131904",
-    appId: "1:926610131904:web:c147bd337bd12b4d085625",
-    measurementId: "G-1K51WWF2ZJ"
-  };
-  if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  auth = firebase.auth();
-  database = firebase.database();
-
-  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
-
-  auth.onAuthStateChanged(user => {
-    if(!user){
-      if(!window.location.pathname.endsWith('index.html')){
-        window.location.replace('index.html');
-      }
-      return;
-    }
-    currentUser = user;
-    listenVideos();
-  });
-
-  // Botones
+function bindUI(){
   document.getElementById('btnAdd').addEventListener('click', addVideo);
+  document.getElementById('ytUrl').addEventListener('input', showPreview);
   document.getElementById('ytUrl').addEventListener('keydown', e => {
     if(e.key === 'Enter') addVideo();
   });
@@ -893,14 +895,101 @@ window.addEventListener('load', function(){
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape'){ closeViewModal(); closeEditModal(); }
   });
-});
+}
 
-function confirmarSalir(e){
-  if(!confirm('¿Cerrar sesión y salir?')){
-    e.preventDefault();
+function initFirebase(){
+  try{
+    const firebaseConfig = {
+      apiKey: "AIzaSyB1Cs2os3tTfrMbYSAmDeJAGnP4tTtsFdw",
+      authDomain: "beaver-trading.firebaseapp.com",
+      databaseURL: "https://beaver-trading-default-rtdb.firebaseio.com",
+      projectId: "beaver-trading",
+      storageBucket: "beaver-trading.firebasestorage.app",
+      messagingSenderId: "926610131904",
+      appId: "1:926610131904:web:c147bd337bd12b4d085625",
+      measurementId: "G-1K51WWF2ZJ"
+    };
+    if(typeof firebase === 'undefined' || !firebase.initializeApp){
+      console.warn('Firebase no disponible. Modo local activo.');
+      return false;
+    }
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    database = firebase.database();
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+    return true;
+  }catch(err){
+    console.warn('Firebase no inicializó:', err);
     return false;
   }
 }
+
+function startLocalMode(reason){
+  setConnectionBadge('local', 'Modo local · ' + (reason || 'sin sesión'));
+  loadFromLocal();
+  renderCategories();
+  renderVideos();
+}
+
+window.addEventListener('load', function(){
+  bindUI();
+
+  // 1) Primero cargar localStorage (para que se vea algo inmediato)
+  loadFromLocal();
+  renderCategories();
+  renderVideos();
+
+  // 2) Intentar Firebase
+  const ok = initFirebase();
+  if(!ok){
+    startLocalMode('Firebase no disponible');
+    return;
+  }
+
+  // 3) Escuchar sesión
+  auth.onAuthStateChanged(user => {
+    if(!user){
+      // SIN SESIÓN: modo local, NO redirige
+      currentUser = null;
+      firebaseReady = false;
+      startLocalMode('sin sesión');
+      return;
+    }
+
+    // CON SESIÓN: sincronizar desde la nube
+    currentUser = user;
+    firebaseReady = true;
+    setConnectionBadge('cloud', 'Nube · ' + (user.email || 'usuario'));
+
+    if(unsubscribeVideos) unsubscribeVideos();
+    unsubscribeVideos = database.ref(`users/${user.uid}/youtubeVideos`).on('value', snap => {
+      const data = snap.val() || {};
+      const cloudVideos = Object.values(data);
+
+      // Si la nube está vacía pero tenemos locales, subirlos
+      if(cloudVideos.length === 0 && videos.length > 0){
+        pushToFirebase();
+        renderCategories();
+        renderVideos();
+        return;
+      }
+
+      // Si la nube tiene datos, usarlos (merge con locales por id)
+      if(cloudVideos.length > 0){
+        const map = {};
+        cloudVideos.forEach(v => { if(v && v.id) map[v.id] = v; });
+        videos.forEach(v => { if(v && v.id && !map[v.id]) map[v.id] = v; });
+        videos = Object.values(map);
+        saveToLocal();
+        renderCategories();
+        renderVideos();
+      }
+    }, err => {
+      console.warn('Error leyendo nube:', err);
+      startLocalMode('error nube');
+    });
+  });
+});
 </script>
 </body>
 </html>
